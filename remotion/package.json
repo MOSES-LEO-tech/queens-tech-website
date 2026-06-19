@@ -1,0 +1,23 @@
+{
+  "name": "queens-tech-showcase-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render HeroShowcase out/hero-showcase.mp4",
+    "render:webm": "remotion render --codec=vp8 HeroShowcase out/hero-showcase.webm"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.481",
+    "@remotion/google-fonts": "4.0.481",
+    "@remotion/shapes": "4.0.481",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.481"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.3",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

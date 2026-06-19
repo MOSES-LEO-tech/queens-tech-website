@@ -1,0 +1,279 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--ink);
+  --color-destructive: oklch(0.55 0.22 27);
+  --color-destructive-foreground: oklch(0.99 0 0);
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--ink);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Queen's Tech brand palette -- primary blue + accent red */
+  --paper: oklch(0.985 0.003 95);          /* warm off-white */
+  --ink: oklch(0.22 0.035 275);            /* primary deep blue #2E3192 */
+  --ink-muted: oklch(0.4 0.04 270);
+  --ink-faint: oklch(0.65 0.03 270);
+  --line: oklch(0.88 0.006 260);
+  --accent: oklch(0.55 0.22 25);           /* accent red #CC2936 */
+  --accent-foreground: oklch(0.99 0 0);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: oklch(0.94 0.015 20);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.94 0.015 20);
+  --muted-foreground: var(--ink-muted);
+}
+
+.dark {
+  --paper: oklch(0.15 0.015 270);
+  --ink: oklch(0.92 0.01 270);
+  --ink-muted: oklch(0.7 0.02 270);
+  --ink-faint: oklch(0.45 0.02 270);
+  --line: oklch(0.25 0.01 270);
+  --accent: oklch(0.6 0.24 25);            /* accent red, brighter for dark */
+  --accent-foreground: oklch(0.99 0 0);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: oklch(0.22 0.015 20);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.22 0.015 20);
+  --muted-foreground: var(--ink-muted);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html, body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  font-weight: 500;
+}
+
+@utility text-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+@utility text-accent {
+  color: var(--color-accent);
+}
+
+@utility link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  &:hover {
+    border-color: var(--color-ink);
+    gap: 0.75rem;
+  }
+}
+
+@utility link-arrow-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  padding-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: white;
+  transition: all 0.25s ease;
+  &:hover {
+    border-color: rgba(255,255,255,0.6);
+    gap: 0.75rem;
+  }
+}
+
+/* Prevent text truncation in animated reveals */
+.reveal-word {
+  display: inline-block;
+  min-width: 0;
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+.reveal-word .reveal-inner {
+  display: inline-block;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Card hover accent */
+.card-hover-accent {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover-accent:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 4px 24px -4px oklch(0.55 0.22 25 / 0.12);
+}
+
+/* Smooth section transitions */
+.section-intro + section {
+  scroll-margin-top: 0;
+}
+
+/* Print-friendly image loading states */
+.img-loading {
+  background: linear-gradient(110deg, oklch(0.92 0.004 90) 30%, oklch(0.95 0.003 95) 50%, oklch(0.92 0.004 90) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Better focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Improved scroll experience */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* hide native cursor on interactive when custom cursor active */
+.cursor-none-deep, .cursor-none-deep * { cursor: none !important; }
+
+/* ============================================
+   Lighthouse Performance Optimizations
+   ============================================ */
+
+/*
+ * content-visibility: auto — tells the browser to skip rendering work
+ * for off-screen sections until they scroll into view.
+ * Saves layout/paint work on initial load.
+ * contain-intrinsic-size gives the browser an estimated size so scrollbar
+ * doesn't jump as elements render in.
+ *
+ * Usage: add .cv-auto to any below-fold section
+ */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+/*
+ * Prevent Cumulative Layout Shift (CLS) for media elements.
+ * - Explicit aspect-ratio ensures space is reserved before load
+ * - object-fit: cover prevents image/video from overflowing
+ */
+.media-stable {
+  aspect-ratio: attr(width) / attr(height);
+  object-fit: cover;
+}
+
+/*
+ * Hero video gradient overlay — animated opacity transition
+ * Smooths the transition from static gradient to video background.
+ * Uses will-change: opacity for GPU compositing (removed when not needed).
+ */
+.hero-video-overlay {
+  will-change: opacity;
+  transition: opacity 1.8s ease;
+}
+
+/*
+ * Hardware-accelerated scroll-linked animations.
+ * Applies to Framer Motion elements that use useScroll/useTransform.
+ * Forces GPU compositing layer, avoiding repaints on scroll.
+ */
+.motion-scroll-linked {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* ============================================ */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
